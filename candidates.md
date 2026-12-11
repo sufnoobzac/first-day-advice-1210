@@ -118,3 +118,7 @@ Kept: Bracket the failing string before you edit, so a trailing space cannot hid
 ## Verdict
 
 Ship A. It beats the other seven and beats Z on freshness, and the later criteria do not pull it back. The committed line has to differ from Z; A does.
+
+## Revision note
+
+Two partial edits after the first run. "Cannot hide" became "shows": the line now names the check, and it dropped a negation. "A trailing space" became "the trailing space": the space is the one on the string just bracketed. Kept the bracket action and the edit-before order.

@@ -7,6 +7,6 @@ if (!outDir) {
 }
 
 const line =
-  "Bracket the failing string before you edit, so a trailing space cannot hide.";
+  "Bracket the failing string before you edit, so the trailing space shows.";
 
 writeFileSync(join(outDir, "entry.txt"), line, "utf8");
