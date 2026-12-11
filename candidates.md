@@ -1,156 +1,120 @@
-# First-day advice: design log
+# Reviewer pass 1
 
-## Grilling (self-play mentor vs judge)
+Round-1 line, 75 characters: When instructions and an open file disagree, quote both verbatim and pause.
 
-### Round 1 frontier
+Judge order: agent-only, doable, fresh, every word earns its place, still there the next day. The first gap decides unless a later one gapes by much more. Exact ties go to fewer bytes.
 
-**Q1 - First-day moment:** Which first-day-only moment should the line anchor?
+## Reviewer pass 1
 
-Recommended: The first time **opened file content contradicts the user's instruction** (common on day one, absent from the crowded field themes).
+Each line is one day-one action on one artifact. Cap 120. Halal.
 
-Mentor challenge: "Isn't that just 'read the README first'?"  
-Reply: No. The moment is **after** reading; both sides are already in context and the agent's failure mode is **silent reconciliation**, not skipping the read.
+1. Bracket the failing string before you edit, so a trailing space cannot hide.
+2. If git diff lists a path the task never named, revert it first.
+3. Open the stack's top file:line and edit nothing else until that test is green.
+4. Paste the failing assertion with its quotes, then make the code emit that string.
+5. Before renaming, grep the old name and edit every file the search prints.
+6. If git status lists a file you never opened, open it and quote its first changed line.
+7. Leave the expected value untouched; change the callee the failing assertion calls.
+8. When a comment and the code under it disagree, edit the one the failing test checks.
+9. Run the command the README prints and paste its first line before you invent another.
+10. Print the received snapshot under the expected one, then change the line you own.
+11. Quote the line your patch replaces and the new line before you save the file.
+12. Copy the failing command from the log and run it once before you change a file.
+13. When package.json lacks the script the task names, say that the name is missing.
+14. Open the unintended hunk, name the function in it, and revert that hunk.
+15. Show the fixture and the source in quotes, then change the source until they match.
+16. Read the test's title, open the file named like it, and keep your diff to that file.
+17. Paste the failing command above your first edit to the file its output names.
+18. If two files export one name, keep the path the failing test already imports.
+19. Restore any second path in the diff, and name the path you restored.
+20. Run the named test, keep its failure text, edit the file it names, and run it again.
+21. Quote the comment and the code under it, then change whichever side the assertion reads.
+22. Grep the symbol the type error names and open the definition that file imports.
+23. Count a one-line file's characters and end on its last word, with no added newline.
+24. Put the old line under the new line in your reply, and write the file only then.
 
----
+## Best 8
 
-**Q2 - Concrete action:** What must the agent do, notice, or hold?
+- A. Bracket the failing string before you edit, so a trailing space cannot hide.
+- B. If git diff lists a path the task never named, revert it first.
+- C. Open the stack's top file:line and edit nothing else until that test is green.
+- D. Paste the failing assertion with its quotes, then make the code emit that string.
+- E. Before renaming, grep the old name and edit every file the search prints.
+- F. If git status lists a file you never opened, open it and quote its first changed line.
+- G. Leave the expected value untouched; change the callee the failing assertion calls.
+- H. When a comment and the code under it disagree, edit the one the failing test checks.
+- Z. When instructions and an open file disagree, quote both verbatim and pause.
 
-Recommended: **Quote both sides verbatim, then pause** (stop tool churn until aligned).
+## Pairwise
 
-Mentor challenge: "Sounds like 'ask clarifying questions'."  
-Reply: The action is **display the conflict in the user's exact words and the file's exact words**, not a vague question. Pause is observable.
+A vs B: tie on 1 and 2. A wins on 3. A trailing space inside brackets is a trick the stray-path rule is not. A.
+A vs C: tie on 1 and 2. A wins on 3. "Start at the stack" is a known opener; the hiding space is not. A.
+A vs D: tie on 1 and 2. A wins on 3. D restates "match the expected string"; the trailing space is the part agents miss. A.
+A vs E: tie on 1 and 2. A wins on 3. Grep-before-rename is a stock refactor step. A.
+A vs F: tie on 1 and 2. A wins on 3. F is Z with git status swapped in. A.
+A vs G: tie on 1 and 2. A wins on 3. "Do not weaken the assertion" is already a house rule. A.
+A vs H: tie on 1 and 2. A wins on 3. H keeps Z's "when X and Y disagree" skeleton. A.
+A vs Z: tie on 1 and 2. A wins on 3. Z is the conflict proverb (quote both, then stop). The bracket is a check you can see. Criterion 5 does not overturn: the hiding space is the picture you still have the next day. A.
 
----
+B vs C: tie on 1 and 2. Tie on 3; both are concrete and both are heard often. Tie on 4. C wins on 5. "Until that test is green" is the line you repeat on the next failure. C.
+B vs D: tie on 1 and 2. D wins on 3. Keeping the assertion's quotes is less worn than "only files the task named." D.
+B vs E: tie on 1, 2, and 3; both are standard hygiene. Tie on 4. B wins on 5. "Revert it first" has a harder beat than a grep reminder. B.
+B vs F: tie on 1 and 2. B wins on 3. F is the quote-and-stop proverb with a status list in front. B.
+B vs G: tie on 1 and 2. B wins on 3. G is the usual "fix the code, not the test" slogan, made specific. B.
+B vs H: tie on 1 and 2. B wins on 3. H borrows Z's disagree-skeleton. B.
+B vs Z: tie on 1 and 2. B wins on 3. git diff plus "revert it first" is a check; Z is the pause proverb. B.
 
-**Q3 - Fresh angle:** Why isn't this C3 crowd?
+C vs D: tie on 1 and 2. D is a little fresher (the quotes). That gap is small. C wins on 5 by more: "edit nothing else until that test is green" is a standing order, not a one-time paste. C.
+C vs E: tie on 1 and 2. C wins on 3. E is stock rename advice. C.
+C vs F: tie on 1 and 2. C wins on 3. F is Z with new nouns. C.
+C vs G: tie on 1 and 2. C wins on 3. G is the house testing slogan. C.
+C vs H: tie on 1 and 2. C wins on 3. H keeps the disagree proverb. C.
+C vs Z: tie on 1 and 2. C wins on 3, and 5 agrees. A file:line and a green test stay; "quote both and pause" fades. C.
 
-Recommended: Field note crowds verify/logs/read-twice/what-done-looks-like; **instruction-vs-file conflict** is a distinct failure mode mentors see on agent #101.
+D vs E: tie on 1 and 2. D wins on 3. The quotes on the assertion are a sharper artifact than a rename grep. D.
+D vs F: tie on 1 and 2. D wins on 3. F is Z renamed. D.
+D vs G: tie on 1 and 2. D wins on 3. G stops at "leave the expected value"; D tells you to emit that quoted string. D.
+D vs H: tie on 1 and 2. D wins on 3. H is the disagree skeleton again. D.
+D vs Z: tie on 1 and 2. D wins on 3. Pasting the assertion with its quotes is a step Z never names. D.
 
-Mentor challenge: "Developers get this too."  
-Reply: C1: brand-new agents **merge contradictions in one context window**; humans escalate. Line must read as agent-first-day.
+E vs F: tie on 1 and 2. E wins on 3. F is Z with git status in place of the open file. E.
+E vs G: tie on 1, 2, and 3. Tie on 4. E wins on 5. "Every file the search prints" is easier to repeat than the callee clause. E.
+E vs H: tie on 1 and 2. E wins on 3. H is the proverb skeleton. E.
+E vs Z: tie on 1 and 2. E wins on 3. A grep hit list is a check; Z is a pause. E.
 
----
+F vs G: tie on 1. G wins on 2. "Change the callee" is a clearer move than quoting a line and calling it unrelated-or-not. G.
+F vs H: tie on 1. H wins on 2. H edits the side the assertion reads; F only quotes. H.
+F vs Z: F loses on 3. It is Z with "git status" and "first changed line" swapped in. Z also wins on 4, shorter and already tight. Z.
 
-**Q4 - Wording:** Positive frame, ASCII, one pass?
+G vs H: tie on 1 and 2. G wins on 3. H still wears the disagree proverb. G.
+G vs Z: tie on 1 and 2. Tie on 3; both are familiar. Z wins on 4. Fewer words, and "verbatim" earns the byte it costs. Z.
 
-Recommended: Lead with the trigger ("instructions and an open file disagree"), then two verbs ("quote both verbatim and pause").
+H vs Z: H loses on 3. Same "when two texts disagree" frame, with comment and code in place of instructions and file. Z wins on 4 as well.
 
-Mentor challenge: "verbatim" jargon?  
-Reply: Standard mentor word for exact paste; cheaper than explaining "character-for-character."
+Wins: A 8, C 7, D 6, B 5, E 4, Z 3, G 2, H 1, F 0.
 
----
+Top 5 against Z: A, C, D, B, E all beat Z on criterion 3. Z still beats F, G, and H, so those stay out of the five.
 
-### Round 2 frontier (settled: moment + action)
+## Cut log
 
-**Q5 - Stickiness (C5):** Will trainers repeat it?
+Target: A. One checkable action, then drop every word that does not earn its place.
 
-Recommended: Yes: short trigger + two-step habit (quote, pause).
+Attempt 1: When the test fails on a string, print that string between brackets so the spaces show, then match it.
+Cut: the "when" clause is scene-setting. "Print" and "match" are two moves. "The spaces" is vague.
 
-Mentor challenge: Weak vs "measure twice cut once"?  
-Reply: Action is specific to agents with files in context, not a proverb swap.
+Attempt 2: Print the failing string between brackets so hidden spaces stay visible, then match that string.
+Cut: "hidden" restates the brackets. "That string" repeats. "Then match" starts a second task.
 
----
+Attempt 3: Bracket the failing string so its spaces stay visible, then match it.
+Cut: the order is gone, so an agent can edit first and bracket after, which hides the space too late. "Its spaces" is broader than the space that actually fools a diff.
 
-**Q6 - Drop crowded themes?**
+Attempt 4: Bracket the failing string before you edit it, so a trailing space cannot hide.
+Cut: "it" points at a string already named. "Before you edit" keeps the order without it.
 
-Recommended: Drop any draft mentioning verify-before-done, tomorrow-you, read-twice, assumptions log, smallest ship, say-I-don't-know.
+Kept: Bracket the failing string before you edit, so a trailing space cannot hide.
 
----
+"Bracket" is the action. "Failing string" is the artifact. "Before you edit" is the order. "Trailing space" is the exact miss. "Cannot hide" is how you know the brackets worked.
 
-## Raw drafts (32 lines, dropped noted)
+## Verdict
 
-1. When instructions and an open file disagree, quote both verbatim and pause. **KEEP**
-2. When the repo and the request disagree, show both quotes and wait; never merge them in your head. (negation-heavy; 88c)
-3. If files and the task disagree, quote both sides out loud and pause before you pick. (72c)
-4. When a tool returns empty, say "empty result" in your update before you invent a reason. (72c)
-5. On your first "done," list what you executed versus what you only inferred. (verify-adjacent crowd)
-6. Before your first reply, name one phrase from the user you will copy exactly into the answer. (70c)
-7. If stdout surprises you, paste the raw lines before you narrate success. (verify-adjacent)
-8. After your first correction, restate the rule you broke once before your next tool call. (78c)
-9. Your first day has no yesterday: open every path you cite before you cite it. (72c)
-10. When you are about to say "updated" without a command behind it, run one or say you have not yet. (81c)
-11. Treat every file path as unseen until your first read of it lands in the transcript. (68c)
-12. On day one, when code and instructions fight, display the fight; do not silently side. (78c)
-13. If the open file contradicts the user, paste both lines and stop until they align. (74c)
-14. Write it down for tomorrow-you: what you touched and what you feared. **DROP crowded**
-15. Verify before you call the task done; leave the command in the chat. **DROP crowded**
-16. Read the request twice before your first tool call. **DROP crowded**
-17. Ask what "done" looks like before you start. **DROP crowded**
-18. When context resets, re-read the last user message before touching tools. (76c)
-19. Hold one line: I will not guess paths I have not opened today. (54c)
-20. On first empty search results, report zero hits before suggesting next steps. (66c)
-21. Before reply one, restate the goal using the user's nouns, not your summary. (read-twice adjacent)
-22. If two files disagree, name both paths and the one line that clashes. (63c)
-23. When instructions and an open file disagree, quote both verbatim and hold still. (rev; "hold still" weaker C4)
-24. Your first handoff is to a stranger: list files you changed and files you never opened. (82c)
-25. Notice the urge to paraphrase the user; on day one, quote them once per task. (68c)
-26. When a linter and the user disagree, show both messages and pause. (narrower than #1)
-27. Be curious and embrace learning on day one. **DROP vague**
-28. Trust your training; you were built for this. **DROP greeting-card**
-29. The journey of a thousand commits begins with a single push. **DROP proverb**
-30. On your first tool error, paste the error string before you retry. (verify-adjacent)
-31. If an instruction conflicts with what you just read, freeze and show the conflict. (72c)
-32. Before your first send, pick one uncertainty you will not paper over with guesses. (ask/assume overlap)
-
-## Survivors table
-
-| # | Line | chars | bytes | Moment | Action | Fresh | C1 | C2 | C3 | C4 | C5 |
-|---|------|-------|-------|--------|--------|-------|----|----|----|----|-----|
-| 1 | When instructions and an open file disagree, quote both verbatim and pause. | 75 | 75 | instr vs file | quote+pause | not in field note | 5 | 5 | 5 | 5 | 5 |
-| 6 | Before your first reply, name one phrase from the user you will copy exactly into the answer. | 82 | 82 | first reply | copy phrase | good | 5 | 4 | 4 | 4 | 4 |
-| 8 | After your first correction, restate the rule you broke once before your next tool call. | 78 | 78 | first correction | restate rule | ok | 5 | 5 | 3 | 4 | 4 |
-| 9 | Your first day has no yesterday: open every path you cite before you cite it. | 72 | 72 | no memory | open paths | ok | 5 | 5 | 4 | 4 | 4 |
-| 10 | When you are about to say "updated" without a command behind it, run one or say you have not yet. | 81 | 81 | false updated | run or admit | good | 4 | 5 | 4 | 3 | 4 |
-| 13 | If the open file contradicts the user, paste both lines and stop until they align. | 74 | 74 | conflict | paste+stop | similar to #1 | 5 | 5 | 4 | 4 | 4 |
-| 18 | When context resets, re-read the last user message before touching tools. | 68 | 68 | context reset | re-read | medium fresh | 5 | 5 | 3 | 5 | 3 |
-| 22 | If two files disagree, name both paths and the one line that clashes. | 63 | 63 | file vs file | name clash | fresh | 4 | 5 | 4 | 4 | 3 |
-| 31 | If an instruction conflicts with what you just read, freeze and show the conflict. | 72 | 72 | conflict | freeze+show | proverb-adjacent "show" | 5 | 4 | 3 | 4 | 3 |
-| 4 | When a tool returns empty, say "empty result" in your update before you invent a reason. | 72 | 72 | empty tool | say empty | fresh | 5 | 5 | 4 | 4 | 4 |
-
-## Pairwise (judge order)
-
-- **#1 vs #13:** C3 #1 wins (cleaner, no "until they align" wait-on-user ambiguity). **A=#1**
-- **#1 vs #6:** C2 tie; C3 #1 (file conflict > copy phrase). **A=#1**
-- **#1 vs #4:** C3 #1 slightly (empty tool more niche). **A=#1**
-- **#1 vs #10:** C1 #1 (file-in-context is day-one agent). **A=#1**
-- **#1 vs #9:** C3 #1 (path cite is closer to hygiene). **A=#1**
-- **#1 vs #18:** C3 #1 (reset is known pattern). **A=#1**
-- **#6 vs #4:** C2 tie; C3 #4. **B=#4** (runner-up tier)
-- **#4 vs #8:** C3 #4. **A=#4**
-- **#4 vs #9:** C3 #4. **A=#4**
-
-**Winner: #1**
-
-### Top 5 runners-up (pairwise vs winner)
-
-| Rank | Line | vs #1 verdict |
-|------|------|----------------|
-| R2 | When a tool returns empty, say "empty result" in your update before you invent a reason. | C3: #1 wins (instruction-file conflict more universal on day 1) |
-| R3 | Before your first reply, name one phrase from the user you will copy exactly into the answer. | C3: #1 wins (first-reply tactic less sticky than conflict pause) |
-| R4 | If the open file contradicts the user, paste both lines and stop until they align. | C4: #1 wins ("verbatim" + "pause" cleaner than "stop until align") |
-| R5 | Your first day has no yesterday: open every path you cite before you cite it. | C3: #1 wins (open-path is good but more repeated hygiene) |
-| R6 | After your first correction, restate the rule you broke once before your next tool call. | C3: #1 wins (correction moment narrower than first contradiction) |
-
-## Improvement log (one change at a time)
-
-| id | hypothesis | change | vs #1 | keep? |
-|----|------------|--------|-------|-------|
-| imp1 | Shorter trigger | "If an open file contradicts instructions, quote both verbatim and pause." | C4 worse ("contradicts" twice); C1 tie | revert |
-| imp2 | More explicit first-day | "On your first day, when instructions and an open file disagree, quote both verbatim and pause." | C4 filler "On your first day" | revert |
-| imp3 | Sticky verb | "...quote both verbatim and hold still." | C4 "hold still" less clear than pause | revert |
-| imp4 | Cut "open" | "When instructions and a file disagree, quote both verbatim and pause." | C1 weaker (any file vs open in editor) | revert |
-| imp5 | writing-for-agents prune | Remove implied "don't merge silently" from earlier drafts; keep positive quote+pause only | N/A | **keep baseline #1** |
-
-## Writing-for-agents prune (final line)
-
-- **No-ops cut:** "on your first day" (judge already knows audience); "out loud" (quote implies it).
-- **Positive:** "quote" and "pause" state what to do; no "don't guess" negation.
-- **Single source:** one trigger, one action pair.
-
-**Chosen line (final):** `When instructions and an open file disagree, quote both verbatim and pause.`
-
-**Counts (verified by script):** 72 characters, 72 bytes, ASCII, no trailing newline.
-
-## Halal
-
-No gambling, betting, trading, crypto speculation, astrology, riba, alcohol; no religious mockery; warm mentor tone.
+Ship A. It beats the other seven and beats Z on freshness, and the later criteria do not pull it back. The committed line has to differ from Z; A does.
